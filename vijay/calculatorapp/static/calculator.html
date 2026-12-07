@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8eef2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #263238;
+      padding: 20px;
+      border-radius: 12px;
+      width: 280px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    #display {
+      width: 100%;
+      box-sizing: border-box;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      padding: 0 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #eceff1;
+      color: #111;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 55px;
+      font-size: 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #546e7a;
+      color: #fff;
+    }
+    button:hover { background: #607d8b; }
+    button.op { background: #f57c00; }
+    button.op:hover { background: #fb8c00; }
+    button.clear { background: #d32f2f; grid-column: span 2; }
+    button.clear:hover { background: #e53935; }
+    button.equal { background: #388e3c; grid-column: span 2; }
+    button.equal:hover { background: #43a047; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" readonly>
+    <div class="buttons">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="op" onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="op" onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="op" onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="op" onclick="deleteLast()">⌫</button>
+      <button class="op" onclick="appendValue('+')">+</button>
+
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    // Add a digit or operator to the display
+    function appendValue(value) {
+      display.value += value;
+    }
+
+    // Reset the calculator
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    // Remove the last character
+    function deleteLast() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    // Evaluate the expression and show the result
+    function calculate() {
+      try {
+        const result = eval(display.value);
+        display.value = (result === Infinity || result === -Infinity || isNaN(result))
+          ? 'Error'
+          : result;
+      } catch (e) {
+        display.value = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>
